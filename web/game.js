@@ -73,7 +73,10 @@ canvas.addEventListener("pointermove", (e) => {
 canvas.addEventListener("pointerdown", (e) => movePlayer(e.clientX));
 
 restartBtn.addEventListener("click", resetGame);
-sendScoreBtn.addEventListener("click", sendScoreToBot);
+sendScoreBtn.addEventListener("click", () => {
+  console.log("CLICK sendScoreBtn", { score, bestScore, tg: Boolean(window.Telegram?.WebApp) });
+  sendScoreToBot();
+});
 
 function update() {
   if (gameOver) return;
