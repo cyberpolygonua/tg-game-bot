@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mini Game</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hud">
+      <div>Счёт: <strong id="score">0</strong></div>
+      <div>Рекорд: <strong id="best">0</strong></div>
+    </header>
+
+    <canvas id="game" width="340" height="440"></canvas>
+
+    <div class="actions">
+      <button id="restart" type="button">Заново</button>
+      <button id="close" type="button">Закрыть</button>
+    </div>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>
