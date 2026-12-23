@@ -30,10 +30,15 @@ body {
 .hud {
   display: flex;
   justify-content: space-between;
+  gap: 16px;
   margin-bottom: 12px;
   padding: 10px 14px;
   border-radius: 12px;
   background: var(--panel);
+}
+
+.hud > div {
+  white-space: nowrap;
 }
 
 canvas {

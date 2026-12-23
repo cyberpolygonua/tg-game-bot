@@ -46,12 +46,15 @@ function sendScoreToBot() {
     bestScore,
   });
 
-  if (tg && tg.initDataUnsafe?.user) {
-    tg.sendData(payload);
-  } else {
-    console.log("Тест вне Telegram:", payload);
-    alert(`Локальный тест: счёт ${score}, рекорд ${bestScore}`);
+  if (tg && typeof tg.sendData === "function") {
+    try {
+      tg.sendData(payload);
+      return;
+    } catch (err) {
+      console.error("sendData error:", err);
+    }
   }
+  console.log("Тест вне Telegram:", payload);
 }
 
 function movePlayer(clientX) {
